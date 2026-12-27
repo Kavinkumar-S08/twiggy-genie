@@ -67,7 +67,6 @@ PyJWT==2.15.1
 python-dotenv==1.2.4
 python-jose==3.5.0
 python-multipart==0.0.37
-pywin32==312
 PyYAML==6.0.5
 referencing==0.37.0
 requests==2.34.2
