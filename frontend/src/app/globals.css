@@ -1,0 +1,469 @@
+@import "tailwindcss";
+
+/* =========================================
+   TWIGGY GENIE — SWIGGY INSPIRED DESIGN
+========================================= */
+
+:root {
+  --background: #f8f8f8;
+  --foreground: #282c3f;
+
+  --twiggy-orange: #fc8019;
+  --twiggy-orange-hover: #e96f0c;
+  --twiggy-orange-light: #fff1e6;
+  --twiggy-orange-soft: #fff8f2;
+  --twiggy-orange-border: #ffd1ad;
+
+  --twiggy-action-orange: #fc8019;
+  --twiggy-action-orange-hover: #e96f0c;
+
+  --twiggy-dark: #282c3f;
+  --twiggy-gray: #686b78;
+  --white: #ffffff;
+  --surface: #ffffff;
+  --border: #e9e9eb;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-twiggy-orange: var(--twiggy-orange);
+  --color-twiggy-dark: var(--twiggy-dark);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f5f5f5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d6d6d9;
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #fc8019;
+}
+
+/* =========================================
+   GENERAL ELEMENTS
+========================================= */
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+input,
+textarea,
+select {
+  accent-color: var(--twiggy-orange);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline-color: var(--twiggy-orange);
+}
+
+::selection {
+  background: #ffe0c4;
+  color: var(--twiggy-dark);
+}
+
+a {
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--twiggy-orange-hover);
+}
+
+/* =========================================
+   BUTTON SYSTEM
+========================================= */
+
+.primary-button,
+.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--twiggy-orange);
+  border-radius: 10px;
+  background: var(--twiggy-orange);
+  padding: 12px 18px;
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.primary-button:hover:not(:disabled),
+.secondary-button:hover:not(:disabled) {
+  background: var(--twiggy-orange-hover);
+  border-color: var(--twiggy-orange-hover);
+}
+
+.primary-button:active:not(:disabled),
+.secondary-button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.primary-button:disabled,
+.secondary-button:disabled {
+  opacity: 0.5;
+}
+
+.action-button,
+.checkout-button,
+.confirm-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--twiggy-orange);
+  border-radius: 10px;
+  background: var(--twiggy-orange);
+  padding: 12px 18px;
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.action-button:hover:not(:disabled),
+.checkout-button:hover:not(:disabled),
+.confirm-button:hover:not(:disabled) {
+  background: var(--twiggy-orange-hover);
+  border-color: var(--twiggy-orange-hover);
+}
+
+.action-button:active:not(:disabled),
+.checkout-button:active:not(:disabled),
+.confirm-button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* =========================================
+   PAGE BACKGROUNDS
+========================================= */
+
+main.min-h-screen {
+  background: #f8f8f8;
+}
+
+.bg-\[\#FFFAF6\],
+.bg-\[\#FFF8F2\] {
+  background-color: #f8f8f8 !important;
+}
+
+.bg-\[\#FFF0E3\],
+.bg-\[\#FFF5EC\],
+.bg-\[\#FFE9D8\] {
+  background-color: #fff1e6 !important;
+}
+
+.bg-\[\#FFE2CC\] {
+  background-color: #fc8019 !important;
+}
+
+.bg-\[\#FFD5B5\] {
+  background-color: #e96f0c !important;
+}
+
+/* =========================================
+   ORANGE BUTTON OVERRIDES
+   Handles the existing page.tsx utilities.
+========================================= */
+
+[class~="bg-[#FFE2CC]"] {
+  background-color: #fc8019 !important;
+}
+
+[class~="text-[#8A3F08]"] {
+  color: #ffffff !important;
+}
+
+[class~="border-[#FFD2B0]"] {
+  border-color: #fc8019 !important;
+}
+
+[class~="hover:bg-[#FFD5B5]"]:hover {
+  background-color: #e96f0c !important;
+}
+
+[class~="hover:border-[#FFC49A]"]:hover {
+  border-color: #e96f0c !important;
+}
+
+/* Keep quantity controls visually distinct. */
+[class*="quantityButton"] {
+  color: #fc8019;
+}
+
+/* =========================================
+   ICON BUTTONS
+========================================= */
+
+button[class*="p-2"][class*="rounded-lg"] {
+  transition: all 0.2s ease;
+}
+
+button[class*="p-2"][class*="rounded-lg"]:hover {
+  transform: translateY(-1px);
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+header.sticky {
+  background: #ffffff !important;
+  border-bottom: 1px solid #eeeeef !important;
+  box-shadow: 0 2px 12px rgba(40, 44, 63, 0.04);
+}
+
+header button {
+  transition: all 0.2s ease;
+}
+
+header button:hover {
+  transition: all 0.2s ease;
+}
+
+header .text-\[\#FC8019\] {
+  color: #fc8019 !important;
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+section.bg-\[\#FFF8F2\] {
+  background: linear-gradient(
+    120deg,
+    #fff8f2 0%,
+    #fff1e6 55%,
+    #ffffff 100%
+  ) !important;
+}
+
+section h1 {
+  color: #282c3f;
+}
+
+section h1 span {
+  color: #fc8019 !important;
+}
+
+/* =========================================
+   SEARCH INPUTS
+========================================= */
+
+input,
+textarea,
+select {
+  color: #282c3f;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #93959f;
+  opacity: 1;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #fc8019;
+}
+
+/* =========================================
+   RESTAURANT CARDS
+========================================= */
+
+button.group.overflow-hidden,
+article {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+button.group.overflow-hidden:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 28px rgba(40, 44, 63, 0.1);
+}
+
+article {
+  background: #ffffff;
+}
+
+/* =========================================
+   CATEGORY ITEMS
+========================================= */
+
+section button.group {
+  transition: transform 0.2s ease;
+}
+
+section button.group:hover {
+  transform: translateY(-3px);
+}
+
+/* =========================================
+   CARDS AND PANELS
+========================================= */
+
+.rounded-2xl.bg-white,
+.rounded-xl.bg-white {
+  background: #ffffff;
+}
+
+.shadow-sm {
+  box-shadow: 0 2px 12px rgba(40, 44, 63, 0.045);
+}
+
+.shadow-lg {
+  box-shadow: 0 8px 30px rgba(40, 44, 63, 0.1);
+}
+
+.border-gray-100,
+.border-gray-200 {
+  border-color: #eeeeef;
+}
+
+/* =========================================
+   RESTAURANT MENU
+========================================= */
+
+article .rounded-xl.bg-\[\#FFF0E3\] {
+  background: #fff1e6;
+}
+
+article button {
+  font-weight: 700;
+}
+
+/* =========================================
+   CART
+========================================= */
+
+.quantity-control,
+[class*="quantity"] {
+  transition: background 0.2s ease;
+}
+
+.divide-y > * + * {
+  border-color: #eeeeef;
+}
+
+/* =========================================
+   GENIE CHAT
+========================================= */
+
+.bg-\[\#F6F6F7\] {
+  background: #f3f3f5 !important;
+}
+
+textarea {
+  resize: vertical;
+}
+
+form:focus-within {
+  border-color: #fc8019;
+  box-shadow: 0 0 0 3px rgba(252, 128, 25, 0.08);
+}
+
+/* =========================================
+   AUTH MODAL
+========================================= */
+
+input,
+select,
+textarea {
+  border-radius: 8px;
+}
+
+button[class*="rounded-lg"][class*="font-bold"] {
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+/* =========================================
+   NOTIFICATIONS
+========================================= */
+
+.fixed.right-4.top-20 {
+  background: #ffffff;
+  box-shadow: 0 8px 28px rgba(40, 44, 63, 0.15);
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+  background: #282c3f !important;
+  color: #d6d6dc;
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 640px) {
+  header .mx-auto {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  section h1 {
+    font-size: 2.25rem;
+  }
+
+  .rounded-2xl {
+    border-radius: 14px;
+  }
+
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
