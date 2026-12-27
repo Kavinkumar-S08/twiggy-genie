@@ -1,5 +1,7 @@
 import json
 
+import logging
+
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 from fastapi.security import HTTPAuthorizationCredentials
 from fastapi.responses import StreamingResponse
@@ -15,6 +17,7 @@ router = APIRouter(
     tags=["Genie AI"],
 )
 
+logger = logging.getLogger(__name__)
 
 @router.post("/chat", response_model=GenieChatResponse)
 async def genie_chat(
@@ -138,6 +141,11 @@ async def genie_chat_stream(
             )
 
         except Exception:
+            logger.exception(
+                "Genie streaming failed | user_id=%s | session_id=%s",
+                current_user.id,
+                chat_data.session_id,
+            )
             yield (
                 f"event: error\n"
                 f"data: {json.dumps({'message': 'Genie encountered an error. Please try again.'})}\n\n"
