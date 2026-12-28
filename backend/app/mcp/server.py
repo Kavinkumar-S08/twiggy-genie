@@ -6,7 +6,7 @@ from contextlib import asynccontextmanager
 
 from starlette.applications import Starlette
 from starlette.routing import Mount
-
+from mcp.server.transport_security import TransportSecuritySettings 
 from mcp.server.fastmcp import FastMCP
 from mcp.server.auth.settings import AuthSettings
 from mcp.server.auth.middleware.auth_context import get_access_token
@@ -33,6 +33,12 @@ mcp = FastMCP(
         resource_server_url=f"{MCP_PUBLIC_URL}/mcp",
         required_scopes=[],
         validate_token_resource=False
+    ),
+    transport_security=TransportSecuritySettings(
+        enable_dns_rebinding_protection=True,
+        allowed_hosts=[
+            "twiggy-genie-mcp-4diu.onrender.com"
+        ]
     )
 )
 
