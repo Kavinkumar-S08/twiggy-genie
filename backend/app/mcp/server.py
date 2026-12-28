@@ -14,23 +14,27 @@ from mcp.server.auth.middleware.auth_context import get_access_token
 from app.mcp.token_verifier import TwiggyTokenVerifier
 
 
-COMMERCE_API_BASE_URL = os.getenv(
-    "COMMERCE_API_BASE_URL",
-    "http://127.0.0.1:8000"
-)
+COMMERCE_API_BASE_URL = os.getenv("COMMERCE_API_BASE_URL")
+
+MCP_PUBLIC_URL = os.getenv("MCP_PUBLIC_URL")
+
+if not COMMERCE_API_BASE_URL:
+    raise ValueError("COMMERCE_API_BASE_URL is missing")
+
+if not MCP_PUBLIC_URL:
+    raise ValueError("MCP_PUBLIC_URL is missing")
 
 
 mcp = FastMCP(
     "Twiggy Genie",
     token_verifier=TwiggyTokenVerifier(),
     auth=AuthSettings(
-        issuer_url="http://127.0.0.1:8000",
-        resource_server_url="http://127.0.0.1:8001/mcp",
+        issuer_url=COMMERCE_API_BASE_URL,
+        resource_server_url=f"{MCP_PUBLIC_URL}/mcp",
         required_scopes=[],
         validate_token_resource=False
     )
 )
-
 
 @mcp.tool()
 def twiggy_health() -> dict:
@@ -479,5 +483,5 @@ if __name__ == "__main__":
     uvicorn.run(
         app,
         host="0.0.0.0",
-        port=8001
+        port=int(os.getenv("PORT", "8001"))
     )
